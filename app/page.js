@@ -9,6 +9,20 @@ import { explanationLinks } from '../data/links';
 
 // ── helpers ──────────────────────────────────────────────────────────────────
 const TABS = ['Home', 'Topics', 'Revision', 'Predicted', 'Papers', 'AI Tutor'];
+const TAB_ICONS = { Home: '🏠', Topics: '📖', Revision: '📚', Predicted: '🎯', Papers: '📄', 'AI Tutor': '🤖' };
+
+function BottomNav({ tab, setTab }) {
+  return (
+    <nav className="bottom-nav">
+      {TABS.map(t => (
+        <button key={t} className={`bottom-nav-item ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>
+          <span className="bottom-nav-icon">{TAB_ICONS[t]}</span>
+          <span className="bottom-nav-label">{t}</span>
+        </button>
+      ))}
+    </nav>
+  );
+}
 const DIFF_COLOR = { Easy: 'badge-green', Medium: 'badge-orange', Hard: 'badge-red' };
 const PRI_COLOR  = { High: 'badge-red',   Medium: 'badge-orange', Low: 'badge-blue' };
 
@@ -481,6 +495,9 @@ export default function App() {
           </div>
         </div>
       </footer>
+
+      {/* Mobile Bottom Nav */}
+      <BottomNav tab={tab} setTab={setTab} />
 
       {/* Modal */}
       {modalQ && <QuestionModal q={modalQ} onClose={closeModal} onAsk={askAI} />}
